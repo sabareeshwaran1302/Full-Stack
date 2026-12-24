@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Experiment 01 | Full Stack Development</title><link rel="stylesheet" href="experiment.css"></head><body><header><a href="index.html">← Back to Table of Contents</a><p>FULL STACK DEVELOPMENT LABORATORY</p><h1>Experiment 01</h1><h2>Study on Implementing and Installing Node.js, Express.js, Angular and React.js</h2><p>Date: 24-12-2026 | Register No.: 2025503539 | Class: CT | Batch: A</p></header><main><nav><a href="index.html">← Table of Contents</a><button onclick="window.print()">Print Practical Record</button></nav><section><h2>1. Aim</h2><p>To study the installation, configuration and basic implementation of Node.js, Express.js, Angular and React.js for full stack web application development.</p></section><section><h2>2. Software Requirements</h2><ul><li>Operating System: Windows/Linux</li><li>Code Editor: Visual Studio Code</li><li>Runtime Environment: Node.js</li><li>Package Manager: npm</li><li>Backend Framework: Express.js</li><li>Frontend Framework: Angular</li><li>Frontend Library: React.js</li><li>Web Browser: Google Chrome or equivalent</li></ul></section><section><h2>3. Introduction</h2><p>Full stack web development includes both frontend and backend development. Node.js runs JavaScript outside the browser. Express.js is a web framework for Node.js. Angular is a frontend framework, while React is a JavaScript library for building user interfaces.</p></section><section><h2>A. Node.js</h2><h3>Introduction</h3><p>Node.js is an open-source, cross-platform JavaScript runtime built on the V8 engine. It allows JavaScript to run outside a web browser.</p><h3>Installation Procedure</h3><ol><li>Visit <a href="https://nodejs.org/">https://nodejs.org/</a>.</li><li>Download a supported LTS installer and run it.</li><li>Keep the option to add Node.js to PATH enabled.</li><li>Open a new terminal and verify:</li></ol><pre>node -v
+npm -v</pre><p><code>node -v</code> displays the Node.js version; <code>npm -v</code> displays the npm version.</p><h3>Basic JavaScript Execution</h3><p>Create hello.js containing:</p><pre>console.log("Hello from Node.js!");</pre><p>Run: <code>node hello.js</code>. The message appears in the terminal.</p></section><section><h2>B. Express.js</h2><h3>Introduction</h3><p>Express.js is a minimal web application framework for Node.js. It simplifies routing and HTTP request and response handling.</p><h3>Installation</h3><pre>mkdir express-demo
+cd express-demo
+npm init -y
+npm install express</pre><p><code>npm init -y</code> creates package.json with default settings. <code>npm install express</code> installs Express as a project dependency.</p><h3>Basic Express Server</h3><p>Create server.js:</p><pre>const express = require("express");
+const app = express();
+const PORT = 3000;
+
+app.get("/", (req, res) =&gt; {
+  res.send("Hello from Express.js!");
+});
+
+app.listen(PORT, () =&gt; {
+  console.log(`Server running at http://localhost:${PORT}`);
+});</pre><p>The GET route responds at the root URL. <code>listen()</code> starts the server on port 3000. Run <code>node server.js</code> and open <code>http://localhost:3000</code>.</p></section><section><h2>C. Angular</h2><h3>Introduction</h3><p>Angular is an open-source web application framework maintained by Google. It supports component-based development, routing, forms and dependency injection.</p><h3>Installation and Project Creation</h3><pre>npm install -g @angular/cli
+ng new my-angular-app
+cd my-angular-app
+ng serve</pre><p>Angular CLI creates and manages projects. <code>ng serve</code> starts the development server. Open the local URL shown in the terminal, commonly <code>http://localhost:4200</code>.</p></section><section><h2>D. React.js</h2><h3>Introduction</h3><p>React is an open-source JavaScript library for building user interfaces using reusable components.</p><h3>Project Creation with Vite</h3><pre>npm create vite@latest my-react-app -- --template react
+cd my-react-app
+npm install
+npm run dev</pre><p>Vite creates the React project and runs a development server. Open the local URL printed in the terminal, commonly <code>http://localhost:5173</code>.</p><h3>Basic React Component</h3><p>In src/App.jsx:</p><pre>function App() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Hello from React!&lt;/h1&gt;
+      &lt;p&gt;My first React component.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default App;</pre><p>This component returns JSX that React renders in the user interface.</p></section><section><h2>4. Verification and Testing</h2><ol><li>Verify Node.js and npm with <code>node -v</code> and <code>npm -v</code>.</li><li>Run the Express server and visit its root URL.</li><li>Run the Angular development server and open the URL shown in the terminal.</li><li>Run the React development server and open the URL shown in the terminal.</li><li>Check the terminal for errors and confirm that each page loads.</li></ol><p><b>Note:</b> Perform these steps in the lab and record the output actually observed. These are verification instructions, not a claim that the installations have already been performed.</p></section><section><h2>5. Result</h2><p>The installation procedures, basic commands and introductory implementation of Node.js, Express.js, Angular and React.js were studied. Their roles in full stack web application development were understood.</p></section><p><a href="index.html">← Back to Table of Contents</a></p></main><footer>Full Stack Development Laboratory · SABAREESHWARAN V. · 2026–2027</footer></body></html>
