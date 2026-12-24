@@ -12,3 +12,5 @@ Run `python3 -m http.server 8000` and open `http://localhost:8000`.
 
 ## GitHub Pages
 In repository Settings → Pages, select **Deploy from a branch**, choose `main` and `/(root)`, then save. Wait for deployment before sharing the Pages URL.
+
+Last updated: Full Stack Development laboratory practical record.
