@@ -1,25 +1,149 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Experiment 01 | Full Stack Development</title>
-<meta name="description" content="Experiment 01: Study on Implementing and Installing Node.js, Express.js, Angular and React.js. Full Stack Development laboratory record.">
-<meta name="author" content="Sabareeshwaran V">
-<meta name="theme-color" content="#0f2a4a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>
-(function () {
-  try {
-    var saved = localStorage.getItem("fs-theme");
-    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
-  } catch (e) {}
-})();
-</script>
-<link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="experiment.css">
-<script defer src="js/theme.js"></script></head><body><header><a href="index.html">← Back to Table of Contents</a><p>FULL STACK DEVELOPMENT LABORATORY</p><h1>Experiment 01</h1><h2>Study on Implementing and Installing Node.js, Express.js, Angular and React.js</h2><p>Date: 24-12-2026 | Register No.: 2025503539 | Class: CT | Batch: A</p></header><main><nav><a href="index.html">← Table of Contents</a><button onclick="window.print()">Print Practical Record</button></nav><section><h2>1. Aim</h2><p>To study the installation, configuration and basic implementation of Node.js, Express.js, Angular and React.js for full stack web application development.</p></section><section><h2>2. Software Requirements</h2><ul><li>Operating System: Windows/Linux</li><li>Code Editor: Visual Studio Code</li><li>Runtime Environment: Node.js</li><li>Package Manager: npm</li><li>Backend Framework: Express.js</li><li>Frontend Framework: Angular</li><li>Frontend Library: React.js</li><li>Web Browser: Google Chrome or equivalent</li></ul></section><section><h2>3. Introduction</h2><p>Full stack web development includes both frontend and backend development. Node.js runs JavaScript outside the browser. Express.js is a web framework for Node.js. Angular is a frontend framework, while React is a JavaScript library for building user interfaces.</p></section><section><h2>A. Node.js</h2><h3>Introduction</h3><p>Node.js is an open-source, cross-platform JavaScript runtime built on the V8 engine. It allows JavaScript to run outside a web browser.</p><h3>Installation Procedure</h3><ol><li>Visit <a href="https://nodejs.org/">https://nodejs.org/</a>.</li><li>Download a supported LTS installer and run it.</li><li>Keep the option to add Node.js to PATH enabled.</li><li>Open a new terminal and verify:</li></ol><pre>node -v
-npm -v</pre><p><code>node -v</code> displays the Node.js version; <code>npm -v</code> displays the npm version.</p><h3>Basic JavaScript Execution</h3><p>Create hello.js containing:</p><pre>console.log("Hello from Node.js!");</pre><p>Run: <code>node hello.js</code>. The message appears in the terminal.</p></section><section><h2>B. Express.js</h2><h3>Introduction</h3><p>Express.js is a minimal web application framework for Node.js. It simplifies routing and HTTP request and response handling.</p><h3>Installation</h3><pre>mkdir express-demo
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment 01 | Full Stack Development</title>
+  <meta name="description" content="Experiment 01: Study on Implementing and Installing Node.js, Express.js, Angular and React.js. Full Stack Development laboratory record.">
+  <meta name="author" content="Sabareeshwaran V">
+  <meta name="theme-color" content="#0f2a4a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("fs-theme");
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="experiment.css">
+  <link rel="stylesheet" href="print.css" media="print">
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/progress.js"></script>
+  <script defer src="js/toc.js"></script>
+  <script defer src="js/copy.js"></script>
+</head>
+<body data-page="experiment" data-experiment="1">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">FS</span>
+        <span class="brand-text">Full Stack Lab <span class="brand-sub">Practical Record</span></span>
+      </a>
+      <nav class="topnav" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="experiment1.html" aria-current="page">Experiment 01</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Toggle colour theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <header class="hero exp-hero">
+    <div class="hero-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Experiment 01</span>
+      </nav>
+      <p class="eyebrow">Full Stack Development Laboratory</p>
+      <h1>Experiment 01</h1>
+      <h2>Study on Implementing and Installing Node.js, Express.js, Angular and React.js</h2>
+      <ul class="chips" aria-label="Experiment details">
+        <li>Date: 24-12-2026</li>
+        <li>Register No.: 2025503539</li>
+        <li>Class: CT</li>
+        <li>Batch: A</li>
+      </ul>
+      <div class="actions">
+        <button class="btn btn-light" type="button" data-complete aria-pressed="false">Mark as completed</button>
+        <button class="btn btn-light" type="button" data-print>Print practical record</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="toc-card toc-nav" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <a href="#aim">Aim</a>
+        <a href="#requirements">Software Requirements</a>
+        <a href="#introduction">Introduction</a>
+        <a href="#nodejs">A. Node.js</a>
+        <a href="#express">B. Express.js</a>
+        <a href="#angular">C. Angular</a>
+        <a href="#react">D. React.js</a>
+        <a href="#verification">Verification and Testing</a>
+        <a href="#result">Result</a>
+        <a href="#references">References</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="content">
+      <section id="aim">
+        <h2><span class="num">1</span>Aim</h2>
+        <p>To study the installation, configuration and basic implementation of Node.js, Express.js, Angular and React.js for full stack web application development.</p>
+      </section>
+
+      <section id="requirements">
+        <h2><span class="num">2</span>Software Requirements</h2>
+        <ul class="requirements">
+          <li>Operating System: Windows/Linux</li>
+          <li>Code Editor: Visual Studio Code</li>
+          <li>Runtime Environment: Node.js</li>
+          <li>Package Manager: npm</li>
+          <li>Backend Framework: Express.js</li>
+          <li>Frontend Framework: Angular</li>
+          <li>Frontend Library: React.js</li>
+          <li>Web Browser: Google Chrome or equivalent</li>
+        </ul>
+      </section>
+
+      <section id="introduction">
+        <h2><span class="num">3</span>Introduction</h2>
+        <p>Full stack web development includes both frontend and backend development. Node.js runs JavaScript outside the browser. Express.js is a web framework for Node.js. Angular is a frontend framework, while React is a JavaScript library for building user interfaces.</p>
+      </section>
+
+      <section id="nodejs">
+        <h2><span class="num">A</span>Node.js</h2>
+        <h3>Introduction</h3>
+        <p>Node.js is an open-source, cross-platform JavaScript runtime built on the V8 engine. It allows JavaScript to run outside a web browser.</p>
+        <h3>Installation Procedure</h3>
+        <ol>
+          <li>Visit <a href="https://nodejs.org/">https://nodejs.org/</a>.</li>
+          <li>Download a supported LTS installer and run it.</li>
+          <li>Keep the option to add Node.js to PATH enabled.</li>
+          <li>Open a new terminal and verify:</li>
+        </ol>
+        <pre data-title="terminal">node -v
+npm -v</pre>
+        <p><code>node -v</code> displays the Node.js version; <code>npm -v</code> displays the npm version.</p>
+        <h3>Basic JavaScript Execution</h3>
+        <p>Create hello.js containing:</p>
+        <pre data-title="hello.js">console.log("Hello from Node.js!");</pre>
+        <p>Run: <code>node hello.js</code>. The message appears in the terminal.</p>
+      </section>
+
+      <section id="express">
+        <h2><span class="num">B</span>Express.js</h2>
+        <h3>Introduction</h3>
+        <p>Express.js is a minimal web application framework for Node.js. It simplifies routing and HTTP request and response handling.</p>
+        <h3>Installation</h3>
+        <pre data-title="terminal">mkdir express-demo
 cd express-demo
 npm init -y
-npm install express</pre><p><code>npm init -y</code> creates package.json with default settings. <code>npm install express</code> installs Express as a project dependency.</p><h3>Basic Express Server</h3><p>Create server.js:</p><pre>const express = require("express");
+npm install express</pre>
+        <p><code>npm init -y</code> creates package.json with default settings. <code>npm install express</code> installs Express as a project dependency.</p>
+        <h3>Basic Express Server</h3>
+        <p>Create server.js:</p>
+        <pre data-title="server.js">const express = require("express");
 const app = express();
 const PORT = 3000;
 
@@ -29,13 +153,35 @@ app.get("/", (req, res) =&gt; {
 
 app.listen(PORT, () =&gt; {
   console.log(`Server running at http://localhost:${PORT}`);
-});</pre><p>The GET route responds at the root URL. <code>listen()</code> starts the server on port 3000. Run <code>node server.js</code> and open <code>http://localhost:3000</code>.</p></section><section><h2>C. Angular</h2><h3>Introduction</h3><p>Angular is an open-source web application framework maintained by Google. It supports component-based development, routing, forms and dependency injection.</p><h3>Installation and Project Creation</h3><pre>npm install -g @angular/cli
+});</pre>
+        <p>The GET route responds at the root URL. <code>listen()</code> starts the server on port 3000. Run <code>node server.js</code> and open <code>http://localhost:3000</code>.</p>
+      </section>
+
+      <section id="angular">
+        <h2><span class="num">C</span>Angular</h2>
+        <h3>Introduction</h3>
+        <p>Angular is an open-source web application framework maintained by Google. It supports component-based development, routing, forms and dependency injection.</p>
+        <h3>Installation and Project Creation</h3>
+        <pre data-title="terminal">npm install -g @angular/cli
 ng new my-angular-app
 cd my-angular-app
-ng serve</pre><p>Angular CLI creates and manages projects. <code>ng serve</code> starts the development server. Open the local URL shown in the terminal, commonly <code>http://localhost:4200</code>.</p></section><section><h2>D. React.js</h2><h3>Introduction</h3><p>React is an open-source JavaScript library for building user interfaces using reusable components.</p><h3>Project Creation with Vite</h3><pre>npm create vite@latest my-react-app -- --template react
+ng serve</pre>
+        <p>Angular CLI creates and manages projects. <code>ng serve</code> starts the development server. Open the local URL shown in the terminal, commonly <code>http://localhost:4200</code>.</p>
+      </section>
+
+      <section id="react">
+        <h2><span class="num">D</span>React.js</h2>
+        <h3>Introduction</h3>
+        <p>React is an open-source JavaScript library for building user interfaces using reusable components.</p>
+        <h3>Project Creation with Vite</h3>
+        <pre data-title="terminal">npm create vite@latest my-react-app -- --template react
 cd my-react-app
 npm install
-npm run dev</pre><p>Vite creates the React project and runs a development server. Open the local URL printed in the terminal, commonly <code>http://localhost:5173</code>.</p><h3>Basic React Component</h3><p>In src/App.jsx:</p><pre>function App() {
+npm run dev</pre>
+        <p>Vite creates the React project and runs a development server. Open the local URL printed in the terminal, commonly <code>http://localhost:5173</code>.</p>
+        <h3>Basic React Component</h3>
+        <p>In src/App.jsx:</p>
+        <pre data-title="src/App.jsx">function App() {
   return (
     &lt;main&gt;
       &lt;h1&gt;Hello from React!&lt;/h1&gt;
@@ -44,4 +190,46 @@ npm run dev</pre><p>Vite creates the React project and runs a development server
   );
 }
 
-export default App;</pre><p>This component returns JSX that React renders in the user interface.</p></section><section><h2>4. Verification and Testing</h2><ol><li>Verify Node.js and npm with <code>node -v</code> and <code>npm -v</code>.</li><li>Run the Express server and visit its root URL.</li><li>Run the Angular development server and open the URL shown in the terminal.</li><li>Run the React development server and open the URL shown in the terminal.</li><li>Check the terminal for errors and confirm that each page loads.</li></ol><p><b>Note:</b> Perform these steps in the lab and record the output actually observed. These are verification instructions, not a claim that the installations have already been performed.</p></section><section><h2>5. Result</h2><p>The installation procedures, basic commands and introductory implementation of Node.js, Express.js, Angular and React.js were studied. Their roles in full stack web application development were understood.</p></section><p><a href="index.html">← Back to Table of Contents</a></p></main><footer>Full Stack Development Laboratory · SABAREESHWARAN V. · 2026–2027</footer></body></html>
+export default App;</pre>
+        <p>This component returns JSX that React renders in the user interface.</p>
+      </section>
+
+      <section id="verification">
+        <h2><span class="num">4</span>Verification and Testing</h2>
+        <ol>
+          <li>Verify Node.js and npm with <code>node -v</code> and <code>npm -v</code>.</li>
+          <li>Run the Express server and visit its root URL.</li>
+          <li>Run the Angular development server and open the URL shown in the terminal.</li>
+          <li>Run the React development server and open the URL shown in the terminal.</li>
+          <li>Check the terminal for errors and confirm that each page loads.</li>
+        </ol>
+        <p class="note"><b>Note:</b> Perform these steps in the lab and record the output actually observed. These are verification instructions, not a claim that the installations have already been performed.</p>
+      </section>
+
+      <section id="result">
+        <h2><span class="num">5</span>Result</h2>
+        <p>The installation procedures, basic commands and introductory implementation of Node.js, Express.js, Angular and React.js were studied. Their roles in full stack web application development were understood.</p>
+      </section>
+
+      <section id="references">
+        <h2><span class="num">6</span>References</h2>
+        <ul>
+          <li><a href="https://nodejs.org/docs/latest/api/">Node.js documentation</a></li>
+          <li><a href="https://expressjs.com/">Express.js official website</a></li>
+          <li><a href="https://angular.dev/">Angular official documentation</a></li>
+          <li><a href="https://react.dev/">React official documentation</a></li>
+        </ul>
+      </section>
+
+      <div class="back-row">
+        <a class="btn btn-ghost" href="index.html">← Back to Table of Contents</a>
+        <button class="btn btn-ghost" type="button" data-print>Print practical record</button>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Full Stack Development Laboratory · SABAREESHWARAN V. · 2026–2027</p>
+  </footer>
+</body>
+</html>
