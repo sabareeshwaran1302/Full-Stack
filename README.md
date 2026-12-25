@@ -62,6 +62,13 @@ The site does not use a backend or send data anywhere. Two small values are save
 
 Clearing the site data of the browser resets both values.
 
+## Adding a new experiment
+
+1. Copy `experiment1.html` to `experiment2.html` and update the title, experiment number and content.
+2. Set `data-experiment="2"` on the `<body>` tag so progress is saved for that experiment.
+3. Add a row for the experiment in the table on `index.html` with `data-experiment="2"` and a `<td data-status>` cell.
+4. Add the new page link to the header navigation on both pages.
+
 ## Deployment
 
 GitHub Pages is configured in **Settings → Pages** with **Deploy from a branch**, branch `main`, folder `/(root)`. Every push to `main` publishes the updated site automatically.
