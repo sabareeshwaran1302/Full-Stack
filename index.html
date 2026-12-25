@@ -19,55 +19,132 @@
   </script>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="print.css" media="print">
   <script defer src="js/theme.js"></script>
+  <script defer src="js/progress.js"></script>
+  <script defer src="js/home.js"></script>
 </head>
-<body>
-  <header>
-    <p>ENGINEERING LABORATORY RECORD</p>
-    <h1>FULL STACK DEVELOPMENT</h1>
-    <p>Laboratory Practical Record · Academic Year 2026–2027</p>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">FS</span>
+        <span class="brand-text">Full Stack Lab <span class="brand-sub">Practical Record</span></span>
+      </a>
+      <nav class="topnav" aria-label="Pages">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="experiment1.html">Experiment 01</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Toggle colour theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
   </header>
-  <main>
-    <section>
-      <h2>Student Information</h2>
-      <p><b>Name:</b> SABAREESHWARAN V.</p>
-      <p><b>Register Number:</b> 2025503539</p>
-      <p><b>Class:</b> CT · <b>Batch:</b> A</p>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Engineering Laboratory Record</p>
+      <h1>Full Stack Development</h1>
+      <p class="lead">Laboratory Practical Record · Academic Year 2026–2027</p>
+      <ul class="chips" aria-label="Record details">
+        <li>CT · Batch A</li>
+        <li>Register No. 2025503539</li>
+        <li>1 experiment logged</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="panel student" aria-labelledby="student-heading">
+      <div class="student-head">
+        <div>
+          <p class="section-tag">01 · Record</p>
+          <h2 id="student-heading">Student Information</h2>
+        </div>
+        <div class="monogram" aria-hidden="true">SV</div>
+      </div>
+      <dl class="info-grid">
+        <div><dt>Name</dt><dd>SABAREESHWARAN V.</dd></div>
+        <div><dt>Register Number</dt><dd>2025503539</dd></div>
+        <div><dt>Class</dt><dd>CT</dd></div>
+        <div><dt>Batch</dt><dd>A</dd></div>
+        <div><dt>Academic Year</dt><dd>2026–2027</dd></div>
+        <div><dt>Laboratory</dt><dd>Full Stack Development</dd></div>
+      </dl>
     </section>
-    <section>
-      <h2>Table of Contents</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Experiment No.</th>
-            <th>Experiment Title</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>24-12-2026</td>
-            <td>01</td>
-            <td><a href="experiment1.html">Study on Implementing and Installing Node.js, Express.js, Angular and React.js</a></td>
-            <td>To be verified</td>
-          </tr>
-          <tr>
-            <td>—</td>
-            <td>02</td>
-            <td>—</td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>—</td>
-            <td>03</td>
-            <td>—</td>
-            <td>—</td>
-          </tr>
-        </tbody>
-      </table>
+
+    <section class="stats" aria-label="Record progress">
+      <article class="stat">
+        <p class="stat-label">Experiments logged</p>
+        <p class="stat-value" id="stat-total">01</p>
+      </article>
+      <article class="stat">
+        <p class="stat-label">Completed</p>
+        <p class="stat-value" id="stat-done">00</p>
+      </article>
+      <article class="stat">
+        <p class="stat-label">Experiments pending</p>
+        <p class="stat-value" id="stat-pending">01</p>
+      </article>
+    </section>
+
+    <section class="panel toc" aria-labelledby="toc-heading">
+      <div class="toc-head">
+        <div>
+          <p class="section-tag">02 · Index</p>
+          <h2 id="toc-heading">Table of Contents</h2>
+        </div>
+        <div class="toolbar">
+          <label class="search">
+            <span class="sr-only">Search experiments</span>
+            <input id="toc-search" type="search" placeholder="Search experiments" autocomplete="off">
+          </label>
+          <button class="btn btn-ghost" type="button" data-print>Print record</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Experiment No.</th>
+              <th>Experiment Title</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="toc-body">
+            <tr data-experiment="1">
+              <td>24-12-2026</td>
+              <td>01</td>
+              <td><a href="experiment1.html">Study on Implementing and Installing Node.js, Express.js, Angular and React.js</a></td>
+              <td data-status>To be verified</td>
+            </tr>
+            <tr class="empty-row">
+              <td>—</td>
+              <td>02</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr class="empty-row">
+              <td>—</td>
+              <td>03</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr class="empty-row" id="no-results" hidden>
+              <td colspan="4">No experiments match your search.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
-  <footer>Full Stack Development Laboratory | Academic Year 2026–2027</footer>
+
+  <footer class="site-footer">
+    <p>Full Stack Development Laboratory | Academic Year 2026–2027</p>
+  </footer>
 </body>
 </html>
